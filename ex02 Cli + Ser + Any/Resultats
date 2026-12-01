@@ -1,0 +1,31 @@
+### Un serveur qui prend la première ip dispo
+### Un client qui se connecte sur l'ip dispo
+### SUGGESTION Afficer coté serveur, le nombre de bytes lus et écrits
+# Compilation
+rm *.o
+make
+### Le serveur
+vanstapel@vanstap2:~/TCPIP/ex01$ ./TCPEchoServer 1300
+socket() Ok
+bind() Ok
+listen() Ok
+###  Le Client dans une autre fenetre
+# vérifier que le serveur écoute
+vanstapel@vanstap2:~/TCPIP2026/ex02 Cli + Ser + Any$ netstat -l4n
+Active Internet connections (only servers)
+Proto Recv-Q Send-Q Local Address           Foreign Address         State      
+tcp        0      0 0.0.0.0:1300            0.0.0.0:*               LISTEN     
+tcp        0      0 127.0.0.1:631           0.0.0.0:*               LISTEN     
+tcp        0      0 127.0.0.1:953           0.0.0.0:*               LISTEN    
+vanstapel@vanstap2:~/TCPIP/ex01$ ./TCPEchoClient 0.0.0.0 1300 "Coucou"
+Received: Coucou
+### Le Serveur après appel client
+vanstapel@vanstap2:~/TCPIP/ex01$ ./TCPEchoServer 1300
+socket() Ok
+bind() Ok
+listen() Ok
+accept() Ok
+Handling client 127.0.0.1
+client ended
+# faire ctrl c pour arreter le serveur
+

@@ -1,0 +1,29 @@
+#-- On consulte le fichier /etc/hosts
+vanstapel@vanstap2:~/TCPIP2026/EX04 Resolution de noms$ cat /etc/hosts
+127.0.0.1	localhost
+192.168.1.26	vanstap2
+
+# The following lines are desirable for IPv6 capable hosts
+::1     ip6-localhost ip6-loopback
+fe00::0 ip6-localnet
+ff00::0 ip6-mcastprefix
+ff02::1 ip6-allnodes
+ff02::2 ip6-allrouters
+
+#-- Compiler TestResolutionNom.cpp et regarder le resultat
+vanstapel@vanstap2:~/TCPIP2026/EX04 Resolution de noms$ gcc TestResolutionNom.cpp
+
+# Execution du code
+vanstapel@vanstap2:~/TCPIP2026/EX04 Resolution de noms$ ./a.out
+Pour www.google.be avec le service http :
+Adresse IP: 2a00:1450:400e:811::2003 -- Port: 80
+Adresse IP: 192.178.24.131 -- Port: 80
+----------------------------------------------
+Pour 192.168.133.129 : 1300  :
+Hote: 192.168.133.129 -- Service: 1300
+----------------------------------------------
+Localhost is at: 127.0.0.1
+Port : 80
+----------------------------------------------
+vanstap2 is at: 192.168.1.26
+

@@ -1,0 +1,32 @@
+# =====================================================
+# A FAIRE SUR LA VM DU PORTABLE (une seule fois) :
+#
+#   cd ~
+#   git clone https://github.com/rtim155/TCPIP2026.git
+#   cp -r ~/CHEMIN_DU_PROJET_TCPIP/. ~/TCPIP2026/
+#   cd ~/TCPIP2026
+#   git add .
+#   git commit -m "Version du portable"
+#   git push
+#
+# Ensuite, sur chaque machine :
+#   avant de bosser : git pull
+#   apres           : git add .  /  git commit -m "..."  /  git push
+# =====================================================
+
+*.o
+*~
+a.out
+*.pcap
+*.tar
+admin
+TCPEchoServer
+TCPEchoClient
+AttenteConnexion
+AttenteConnexion2
+Connect
+Connect2
+creationsocket
+TestResolutionNom
+VehiculesHV
+FactureHV

@@ -1,0 +1,18 @@
+# On démarre le serveur
+anstapel@vanstap2:~/TCPIP/TCPExemplesTH/AtenteConnexion2$ gcc -o AttenteConnexion2  AttenteConnexion2.cpp
+vanstapel@vanstap2:~/TCPIP/TCPExemplesTH/AtenteConnexion2$ ./AttenteConnexion2
+pid = 2528
+socket creee = 3
+Mon Adresse IP: 127.0.0.1 -- Mon Port: 50000
+bind() reussi !
+listen() reussi !
+
+# On démarre le client
+vanstapel@vanstap2:~/TCPIP/TCPExemplesTH/AtenteConnexion2$ gcc -o Connect2 Connect2.cpp
+vanstapel@vanstap2:~/TCPIP/TCPExemplesTH/AtenteConnexion2$ ./Connect2 localhost 50000
+pid = 2570
+socket creee = 3
+
+# Résultat au niveau du serveur
+accept() reussi !socket de service = 4
+Client connecte --> Adresse IP: 127.0.0.1 -- Port: 45170

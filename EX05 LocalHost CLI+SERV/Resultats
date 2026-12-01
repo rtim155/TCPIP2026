@@ -1,0 +1,33 @@
+### Utiiisation du localhost coté serveur
+### Rajouter votre propre nom au fichier host et testez avec celui la
+### Le serveur
+vanstapel@vanstap2:~/TCPIP2026/EX05 LocalHost CLI+SERV$ ./TCPEchoServer localhost 1300
+getaddrinfo: 127.0.0.1
+socket() Ok
+bind() Ok
+listen() Ok
+### on verifie que le serveur est connecte
+vanstapel@vanstap2:~/TCPIP2026/EX05 LocalHost CLI+SERV$ netstat -l4n
+Active Internet connections (only servers)
+Proto Recv-Q Send-Q Local Address           Foreign Address         State      
+tcp        0      0 127.0.0.1:631           0.0.0.0:*               LISTEN     
+tcp        0      0 127.0.0.1:953           0.0.0.0:*               LISTEN     
+tcp        0      0 127.0.0.53:53           0.0.0.0:*               LISTEN     
+tcp        0      0 127.0.0.1:53            0.0.0.0:*               LISTEN     
+tcp        0      0 127.0.0.1:53            0.0.0.0:*               LISTEN     
+tcp        0      0 127.0.0.1:53            0.0.0.0:*               LISTEN     
+tcp        0      0 127.0.0.1:53            0.0.0.0:*               LISTEN     
+tcp        0      0 127.0.0.1:1300          0.0.0.0:*               LISTEN         
+### Le Client
+vanstapel@vanstap2:~/TCPIP2026/EX05 LocalHost CLI+SERV$ ./TCPEchoClient localhost 1300 "coucou"
+getaddrinfo: 127.0.0.1
+Received: coucou             
+### Le serveur
+Handling client 127.0.0.1
+Bytes received:6
+Bytes send:6
+Bytes received:0
+
+
+
+
