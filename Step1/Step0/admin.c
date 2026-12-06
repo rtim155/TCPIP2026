@@ -136,6 +136,7 @@ void SaiSieVehiculeHV (int Reference, struct VehiculeHV  *UnRecord )
  printf("Saisie Quantite :") ;
  fgets(Tampon,sizeof Tampon,stdin ) ;
  UnRecord -> Quantite = atoi(Tampon) ;
+ 
  while (!PuissanceValide)
  {
   printf("Saisie Puissance (136 ou 192) :");
