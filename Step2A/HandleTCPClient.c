@@ -4,6 +4,7 @@
 #include <string.h>
 #include "LibSerHV.h"
 #include "Requete.h"
+#include "data.h"
 
 #define RCVBUFSIZE 32   /* Size of receive buffer */
 
@@ -19,25 +20,25 @@ void HandleTCPClient(int clntSocket)
         DieWithError("recv() failed");
     while(recvMsgSize>0) 
     {   
-      printf("#%s\n",UneRequete.Chaine) ;       
-    /* Echo message back to client */
+        AfficheRequete(UneRequete) ;
+        /* Echo message back to client */
 
-    printf("Bytes received : %d\n", recvMsgSize); // Affiche bytes lus 
+        printf("Bytes received : %d\n", recvMsgSize); // Affiche bytes lus 
 
-    bytesEcrits = write(clntSocket, &UneRequete, recvMsgSize);
+        bytesEcrits = write(clntSocket, &UneRequete, recvMsgSize);
 
-    if (bytesEcrits != recvMsgSize)
-    {
-        DieWithError("send() failed");
+        if (bytesEcrits != recvMsgSize)
+        {
+            DieWithError("send() failed");
 
-    }
+        }
 
-    printf("Bytes sent : %d\n", bytesEcrits); // Afficher Bytes ecrits
+        printf("Bytes sent : %d\n", bytesEcrits); // Afficher Bytes ecrits
 
-    /* See if there is more data to receive */
-    if ((recvMsgSize = read(clntSocket, &UneRequete, sizeof (struct Requete))) < 0)
-            DieWithError("recv() failed");
-    }
-    printf("Connexion Closed\n")  ;
-    close(clntSocket);    /* Close client socket */
+        /* See if there is more data to receive */
+        if ((recvMsgSize = read(clntSocket, &UneRequete, sizeof (struct Requete))) < 0)
+                DieWithError("recv() failed");
+        }
+        printf("Connexion Closed\n")  ;
+        close(clntSocket);    /* Close client socket */
 }
