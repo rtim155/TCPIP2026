@@ -51,7 +51,7 @@ int main(int argc, char *argv[])
 	      echoServAddr->sin_family = AF_INET; 
 	      servIP = inet_ntoa(echoServAddr->sin_addr) ;
   	      printf("getaddrinfo: %s\n", servIP);
-  	     echoServAddr->sin_port = htons(echoServPort);   /*   We add Local port */ 
+  	      echoServAddr->sin_port = htons(echoServPort);   /*   We add Local port */ 
       }
 
     /* Create a reliable, stream socket using TCP */

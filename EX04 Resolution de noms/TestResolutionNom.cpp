@@ -45,8 +45,8 @@ memset(&hints,0,sizeof(struct addrinfo)); // initialisation à 0
 hints.ai_family = AF_INET;
 hints.ai_socktype = SOCK_STREAM;
 hints.ai_flags = AI_NUMERICSERV | AI_NUMERICHOST ;         // On a supprimé la résolution du port
-printf("Pour 192.168.133.129 : 1300  :\n");
-if (getaddrinfo("192.168.133.129","1300",&hints,&results) != 0)
+printf("Pour 192.168.19.128 : 1300  :\n");
+if (getaddrinfo("192.168.19.128","1300",&hints,&results) != 0)
 printf("Erreur de getaddrinfo");
 else
 {
@@ -87,13 +87,13 @@ hints.ai_protocol = IPPROTO_TCP;
 printf("----------------------------------------------\n") ;
 {
 struct addrinfo* addr;
-  int result = getaddrinfo("vanstap2", NULL, NULL, &addr);
+  int result = getaddrinfo("tim", NULL, NULL, &addr);
   if (result != 0) {
     printf("Error from getaddrinfo: %s\n", gai_strerror(result));
   }
   else {
   struct sockaddr_in* internet_addr = (struct sockaddr_in*) addr->ai_addr;
-  printf("vanstap2 is at: %s\n", inet_ntoa(internet_addr->sin_addr));
+  printf("tim is at: %s\n", inet_ntoa(internet_addr->sin_addr));
 }
 }
 
