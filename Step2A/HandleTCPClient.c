@@ -18,6 +18,7 @@ void HandleTCPClient(int clntSocket)
     /* Receive message from client */
     if ((recvMsgSize = read(clntSocket, &UneRequete, sizeof (struct Requete))) < 0)
         DieWithError("recv() failed");
+    
     while(recvMsgSize>0) 
     {   
         AfficheRequete(UneRequete) ;
